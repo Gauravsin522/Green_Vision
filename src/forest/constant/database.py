@@ -1,0 +1,2 @@
+DATABASE_NAME = "Project_0"
+COLLECTION_NAME = "forest"
