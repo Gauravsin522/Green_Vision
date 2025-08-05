@@ -12,7 +12,7 @@ load_dotenv()
 # Get the path to the CA certificate for TLS/SSL verification
 ca = certifi.where()
 
-class MangoDBClient:
+class MongoDBClient:
     """
     A MongoDB client wrapper for connecting to a MongoDB Atlas cluster.
 
@@ -35,7 +35,7 @@ class MangoDBClient:
         """
         try:
             # Initialize the MongoDB client only once (singleton pattern)
-            if MangoDBClient.client is None:
+            if MongoDBClient.client is None:
                 mongo_db_url = os.getenv("MONGO_DB_URL")
 
                 
@@ -43,10 +43,10 @@ class MangoDBClient:
                     raise Exception('MongoDB connection URL is not set.')
 
                 # Create a new MongoClient with TLS/SSL certificate verification
-                MangoDBClient.client = pymongo.MongoClient(mongo_db_url, tlsCAFile=ca)
+                MongoDBClient.client = pymongo.MongoClient(mongo_db_url, tlsCAFile=ca)
 
             # Assign the shared client and connect to the specified database
-            self.client = MangoDBClient.client
+            self.client = MongoDBClient.client
             self.database = self.client[database_name]
             self.database_name = database_name
 

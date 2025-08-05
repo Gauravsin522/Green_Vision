@@ -61,20 +61,20 @@ class SimpleStorageService:
         logging.info("📖 Entered read_object method")
         try:
             if object_name is None:
-                raise ForestException("❌ Object is None", sys)
+                raise ForestException(Exception("❌ Object is None"), sys)
 
             if isinstance(object_name, list):
                 if len(object_name) > 0:
                     object_name = object_name[0]
                 else:
-                    raise ForestException("❌ Empty list of objects provided", sys)
+                    raise ForestException(Exception("❌ Empty list of objects provided"), sys)
 
             if not hasattr(object_name, 'get'):
-                raise ForestException(f"❌ Object of type {type(object_name)} has no 'get' method", sys)
+                raise ForestException(Exception(f"❌ Object of type {type(object_name)} has no 'get' method"), sys)
 
             response = object_name.get()
             if not response or "Body" not in response:
-                raise ForestException("❌ Invalid response from S3 object", sys)
+                raise ForestException(Exception("❌ Invalid response from S3 object"), sys)
 
             content = response["Body"].read()
 
@@ -124,7 +124,7 @@ class SimpleStorageService:
 
             if not file_objects:
                 logging.warning(f"⚠️ No objects found with prefix {filename}")
-                raise ForestException(f"No objects found with prefix {filename}", sys)
+                raise ForestException(Exception(f"No objects found with prefix {filename}"), sys)
 
             logging.info(f"✅ Found {len(file_objects)} object(s) with prefix {filename}")
             return file_objects[0] if len(file_objects) == 1 else file_objects
